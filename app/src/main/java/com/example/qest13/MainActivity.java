@@ -35,15 +35,14 @@ public class MainActivity extends AppCompatActivity {
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String start = et.getText().toString().trim();
-                String step = et2.getText().toString().trim();
+                String start = et.getText().toString();
+                String step = et2.getText().toString();
                 int base = 0;
 
-                if (start.isEmpty() || step.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "יש למלא מספר התחלתי וגודל קפיצה", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
+            if (start.isEmpty() || step.isEmpty()) {
+                Toast.makeText(MainActivity.this, "יש למלא את כל השדות", Toast.LENGTH_SHORT).show();
+                return;
+            }
                 int startNum;
                 int stepNum;
                 try {
@@ -53,7 +52,6 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(MainActivity.this, "יש להזין מספרים שלמים תקינים", Toast.LENGTH_SHORT).show();
                     return;
                 }
-
                 int checkedId = rg.getCheckedRadioButtonId();
                 if (checkedId == R.id.rbDec) {
                     base = 10;
