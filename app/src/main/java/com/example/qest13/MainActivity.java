@@ -1,5 +1,6 @@
 package com.example.qest13;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -63,6 +64,12 @@ public class MainActivity extends AppCompatActivity {
                     Toast.makeText(MainActivity.this, "יש לבחור בסיס להצגה", Toast.LENGTH_SHORT).show();
                     return;
                 }
+
+                Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+                intent.putExtra("start", startNum);
+                intent.putExtra("step", stepNum);
+                intent.putExtra("base", base);
+                startActivity(intent);
             }
         });
 
